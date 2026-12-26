@@ -1,0 +1,23 @@
+[Unit]
+Description=NetScope host collector and private API
+After=network.target
+
+[Service]
+User=netscope
+WorkingDirectory=/opt/netscope
+EnvironmentFile=/etc/netscope.env
+Environment=DB=/var/lib/netscope/scope.db
+StateDirectory=netscope
+ExecStart=/opt/netscope/.venv/bin/python -m uvicorn api:app --host 127.0.0.1 --port 8200 --workers 1 --no-access-log
+Restart=on-failure
+RestartSec=5
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
+

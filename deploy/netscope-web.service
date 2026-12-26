@@ -1,0 +1,19 @@
+[Unit]
+Description=NetScope private dashboard
+After=netscope-api.service
+Wants=netscope-api.service
+
+[Service]
+User=netscope
+WorkingDirectory=/opt/netscope
+Environment=NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3200
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+Nice=10
+
+[Install]
+WantedBy=multi-user.target
+
